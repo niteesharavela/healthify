@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthify</title>
+<meta name="description" content="Healthify is a new online shop for clean protein, better energy drinks, hydration and everyday wellness from independent brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday retail, warm and confident, a real shop opening its doors
+   IDEA a well-stocked shelf of bright packaging: the page behaves like the shop's own shelf and labels
+   PICTURE an illustrated shelf scene: protein tub, energy can, shaker, bars and stick packs on a tangerine field
+   COLOUR white ground, tangerine #ff5a1f fields, plum ink #2b1030, lime #c6f432 for "new" marks; night plum #150a18
+   TYPE Figtree 900 for display (packaging lettering), Figtree 400/600 for text
+   LAYOUT laptop: title band left over the tangerine scene full-bleed; 720px: stacked title then scene; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150a18);--ink:light-dark(#2b1030,#fbeff6);--soft:light-dark(#6d5670,#c9b4cc);--tan:#ff5a1f;--tan2:light-dark(#ffe7dc,#3a1a22);--plum:light-dark(#2b1030,#2a1430);--lime:#c6f432;--card:light-dark(#fff7f2,#21102a);--line:light-dark(#f0dcd2,#3b2442)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,60px);font-weight:900}
+h2{font-size:clamp(32px,4vw,48px);font-weight:900}
+h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:19px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn.solid{background:var(--plum);color:#fff;border-color:var(--plum)}
+:root[data-theme=dark] .btn.solid{background:#fff;color:#2b1030;border-color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.solid{background:#fff;color:#2b1030;border-color:#fff}}
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+.links a:hover{background:var(--tan2)}
+.links a.cta{background:var(--tan);color:#fff}
+/* hero */
+.hero{background:var(--tan);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .copy{padding-bottom:clamp(48px,6vw,96px);display:grid;gap:22px}
+.tag{display:inline-flex;align-self:start;justify-self:start;align-items:center;gap:8px;background:var(--lime);color:#2b1030;font-weight:800;padding:6px 14px;border-radius:999px;font-size:15px}
+.hero .lede{color:#fff;opacity:.95}
+.hero .btn{color:#fff}
+.hero .btn.solid{background:#2b1030;border-color:#2b1030;color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.scene{display:block;width:100%;height:auto}
+.promise{background:var(--plum);color:#fff;padding-block:22px}
+:root[data-theme=dark] .promise{background:#2a1430}
+.promise ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 28px;max-width:1240px}
+.promise li{display:flex;gap:12px;align-items:center;font-weight:600}
+.promise svg{flex:none;width:28px;height:28px}
+/* shop */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.head>div:first-child{display:grid;gap:12px;max-width:640px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:4/3;display:grid;place-items:center}
+.card .art svg{width:70%;height:80%}
+.card .body{padding:18px 20px 20px;display:grid;gap:10px;flex:1;align-content:start}
+.card .cat{font-size:14px;font-weight:700;color:var(--tan)}
+.card p{color:var(--soft);font-size:15.5px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:14.5px}
+.price{font-weight:800;white-space:nowrap}
+.soon{background:var(--lime);color:#2b1030;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.note{margin-top:20px;font-size:14px;color:var(--soft)}
+/* categories strip */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-top:40px}
+.cats button{all:unset;cursor:pointer;border-radius:18px;padding:18px;display:grid;gap:6px;color:#2b1030;min-height:120px;align-content:end;transition:transform .15s}
+.cats button:hover{transform:translateY(-3px)}
+.cats button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cats b{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.cats span{font-size:14px;font-weight:600;opacity:.8}
+/* standards */
+.std{background:var(--tan2)}
+.std .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.std .copy{display:grid;gap:16px;position:sticky;top:96px}
+.label{display:grid;gap:0;background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:22px clamp(18px,3vw,32px)}
+.label h3{font-size:28px;font-weight:900;border-bottom:10px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+.label .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--ink);align-items:baseline}
+.label .r:last-child{border-bottom:0}
+.label .r b{font-size:18px}
+.label .r p{grid-column:1/-1;color:var(--soft);font-size:15.5px;margin-top:-6px}
+.label .r i{font-style:normal;font-weight:800;white-space:nowrap}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:36px}
+.step{border-top:4px solid var(--tan);padding-top:18px;display:grid;gap:10px;align-content:start}
+.step svg{width:56px;height:56px}
+.step p{color:var(--soft)}
+/* about */
+.about{background:var(--plum);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .copy{display:grid;gap:18px}
+.about p{color:#f3e3f0;font-size:17.5px;max-width:62ch}
+.about .sig{font-weight:800;color:#fff}
+.about svg{width:100%;height:auto;border-radius:24px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.faq .copy{display:grid;gap:14px;align-content:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:800;font-size:18px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;font-weight:400;color:var(--tan)}
+details[open] summary::after{content:"\2212"}
+details>div{padding:0 0 22px;color:var(--soft);display:grid;gap:10px;max-width:68ch}
+/* contact */
+.contact{background:var(--tan);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact .copy{display:grid;gap:18px}
+.contact .copy p{color:#fff;opacity:.95;font-size:17.5px}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;background:var(--tan2);border-radius:14px;padding:14px 16px;font-size:15px}
+.ok.show{display:block}
+.who{display:grid;gap:12px;margin-top:6px}
+.who div{background:rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.who b{display:block;font-size:17px}
+/* footer */
+footer{background:var(--plum);color:#e9d8e6;font-size:15px}
+:root[data-theme=dark] footer{background:#0e0610}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .logo{color:#fff;margin-bottom:10px}
+.base{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#c9b4cc}
+@media(prefers-reduced-motion:no-preference){.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cats button{transition:none}}
+@media(max-width:900px){.hero .wrap,.std .wrap,.about .wrap,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.std .copy{position:static}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .brand{grid-column:1/-1}}
+@media(max-width:600px){.links{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}h1{font-size:40px}.lede{font-size:17.5px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Healthify home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ff5a1f"/><path d="M12 10v20M28 10v20M12 20h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="9" r="5" fill="#c6f432"/></svg>
+      Healthify
+    </a>
+    <div class="links">
+      <a href="#shop">Shop</a>
+      <a href="#standards">Our standards</a>
+      <a href="#about">About</a>
+      <a href="#faq">Shipping &amp; FAQ</a>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="copy">
+      <span class="tag">Now opening: first shelf being stocked</span>
+      <h1>Good fuel, from brands that read their own labels.</h1>
+      <p class="lede">Healthify is a new online shop for clean protein, better energy drinks, hydration and everyday wellness. We pick small and independent brands with short ingredient lists, and ship them to your door at fair retail prices.</p>
+      <div class="row">
+        <a class="btn solid" href="#shop">Browse the shelf</a>
+        <a class="btn" href="#standards">How we choose</a>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 520" role="img" aria-label="Illustration of a shelf with a protein tub, an energy drink can, a shaker bottle, protein bars and hydration stick packs">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+        <linearGradient id="tub" x1="0" x2="1"><stop offset="0" stop-color="#3b1640"/><stop offset=".55" stop-color="#2b1030"/><stop offset="1" stop-color="#1c0820"/></linearGradient>
+        <linearGradient id="can" x1="0" x2="1"><stop offset="0" stop-color="#d9ff5a"/><stop offset=".5" stop-color="#c6f432"/><stop offset="1" stop-color="#9bc41c"/></linearGradient>
+        <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8d9e6"/></linearGradient>
+        <linearGradient id="bottle" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffe2d4" stop-opacity=".9"/></linearGradient>
+      </defs>
+            <circle cx="420" cy="190" r="150" fill="#ff8a4f"/>
+      <circle cx="420" cy="190" r="104" fill="#ffa06d"/>
+      <!-- shelf -->
+      <rect x="0" y="440" width="640" height="80" fill="#2b1030"/>
+      <rect x="0" y="432" width="640" height="14" rx="3" fill="#ffd9c6"/>
+      <ellipse cx="300" cy="438" rx="150" ry="10" fill="#d9481a" opacity=".55"/>
+      <!-- shaker bottle -->
+      <g transform="translate(90 200)">
+        <ellipse cx="55" cy="236" rx="62" ry="8" fill="#d9481a" opacity=".6"/>
+        <rect x="18" y="0" width="74" height="26" rx="8" fill="#2b1030"/>
+        <rect x="40" y="-16" width="30" height="20" rx="6" fill="#2b1030"/>
+        <path d="M8 30h94l-8 202a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="url(#bottle)"/>
+        <path d="M14 130h82l-4 102a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="#ffd2bb"/>
+        <path d="M20 40v180" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+        <g fill="#2b1030" opacity=".35"><rect x="80" y="60" width="12" height="3"/><rect x="80" y="90" width="12" height="3"/><rect x="80" y="120" width="12" height="3"/><rect x="80" y="150" width="12" height="3"/><rect x="80" y="180" width="12" height="3"/></g>
+      </g>
+      <!-- protein tub -->
+      <g transform="translate(220 150)" class="bob">
+        <ellipse cx="110" cy="288" rx="122" ry="12" fill="#d9481a" opacity=".6"/>
+        <rect x="0" y="0" width="220" height="44" rx="12" fill="url(#lid)"/>
+        <rect x="0" y="30" width="220" height="10" fill="#d8c4d5"/>
+        <path d="M6 44h208l-8 230a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z" fill="url(#tub)"/>
+        <rect x="16" y="94" width="188" height="140" rx="10" fill="#fff"/>
+        <rect x="16" y="94" width="188" height="42" rx="10" fill="#ff5a1f"/>
+        <rect x="16" y="120" width="188" height="16" fill="#ff5a1f"/>
+        <text x="110" y="122" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="22" fill="#fff">PROTEIN</text>
+        <text x="110" y="172" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="38" fill="#2b1030">25g</text>
+        <text x="110" y="196" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="14" fill="#6d5670">per scoop</text>
+        <rect x="56" y="210" width="108" height="12" rx="6" fill="#c6f432"/>
+        <path d="M26 54v210" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>
+      </g>
+      <!-- energy can -->
+      <g transform="translate(460 236)">
+        <ellipse cx="44" cy="202" rx="54" ry="8" fill="#d9481a" opacity=".6"/>
+        <rect x="6" y="0" width="76" height="12" rx="6" fill="#e9e1e8"/>
+        <path d="M2 10h84v176a12 12 0 0 1-12 12H14a12 12 0 0 1-12-12z" fill="url(#can)"/>
+        <rect x="2" y="60" width="84" height="80" fill="#2b1030"/>
+        <path d="M50 70l-18 36h16l-8 26 24-40H48l10-22z" fill="#c6f432"/>
+        <path d="M14 20v160" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      </g>
+      <!-- bars -->
+      <g transform="translate(300 404)">
+        <rect x="0" y="0" width="150" height="30" rx="6" fill="#c6f432" transform="rotate(-6)"/>
+        <rect x="10" y="4" width="20" height="22" fill="#2b1030" opacity=".2" transform="rotate(-6)"/>
+        <rect x="-8" y="10" width="150" height="26" rx="6" fill="#ffffff"/>
+        <rect x="-8" y="10" width="40" height="26" rx="6" fill="#ff5a1f"/>
+        <text x="80" y="29" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="13" fill="#2b1030">BAR</text>
+      </g>
+      <!-- stick packs -->
+      <g transform="translate(560 330)">
+        <rect x="0" y="0" width="22" height="104" rx="4" fill="#ffffff" transform="rotate(8 11 104)"/>
+        <rect x="24" y="12" width="22" height="92" rx="4" fill="#2b1030" transform="rotate(-4 35 104)"/>
+        <rect x="0" y="10" width="22" height="20" fill="#ff5a1f" transform="rotate(8 11 104)"/>
+        <rect x="24" y="22" width="22" height="18" fill="#c6f432" transform="rotate(-4 35 104)"/>
+      </g>
+      <!-- leaves -->
+      <g fill="#c6f432"><path d="M20 70c30-30 70-20 80 10-30 20-60 20-80-10z"/><path d="M560 90c20-36 60-36 74-10-24 26-56 30-74 10z" opacity=".85"/></g>
+      <g fill="#fff" opacity=".9"><circle cx="160" cy="80" r="5"/><circle cx="590" cy="190" r="4"/><circle cx="210" cy="132" r="3"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="promise" aria-label="What to expect">
+  <ul>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#c6f432"/><path d="M8 14l4 4 8-9" stroke="#2b1030" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Every product label-checked before it's listed</li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#c6f432"/><path d="M6 11h11v9H6zM17 14h4l2 3v3h-6z" fill="#2b1030"/></svg>Free US shipping on orders over $50</li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#c6f432"/><path d="M9 14a5 5 0 1 1 2 4M9 19v-5h5" stroke="#2b1030" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>30-day returns on unopened items</li>
+    <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#c6f432"/><path d="M14 6l2.4 5 5.6.6-4.2 3.8 1.2 5.6L14 18l-5 3 1.2-5.6L6 11.6l5.6-.6z" fill="#2b1030"/></svg>Independent and small-batch brands first</li>
+  </ul>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>The shelf</h2>
+        <p class="lede">Here's what we're stocking first. Brands and flavours are landing as our opening orders arrive, so each item shows the price range you can expect.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Prices are typical retail ranges for each product type in US dollars. Exact prices appear when each brand goes live.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band std" id="standards">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Our shelf standards</h2>
+      <p class="lede">Wellness aisles are crowded with big promises and long labels. Before anything goes on our shelf, we read it the way you would, line by line.</p>
+      <a class="btn solid" href="#shop" style="justify-self:start">See what passed</a>
+    </div>
+    <div class="label" aria-label="Healthify shelf standards, styled as a nutrition label">
+      <h3>Shelf facts</h3>
+      <div class="r"><b>Readable ingredient list</b><i>Required</i><p>If we can't explain what an ingredient is doing there, it doesn't make the cut.</p></div>
+      <div class="r"><b>Full doses on the label</b><i>Required</i><p>No hidden "proprietary blends". Every active ingredient listed with its amount.</p></div>
+      <div class="r"><b>Sugar kept honest</b><i>Under 8g</i><p>Per serving for drinks, bars and snacks, with clear labelling of any sweeteners used.</p></div>
+      <div class="r"><b>Third-party testing</b><i>Preferred</i><p>For proteins and supplements we favour brands that test for purity and label accuracy.</p></div>
+      <div class="r"><b>Actually tastes good</b><i>Required</i><p>We try it ourselves. Healthy food that nobody finishes isn't doing anyone any good.</p></div>
+      <div class="r"><b>Made by real people</b><i>Preferred</i><p>We look first to independent and founder-led brands you won't find in every supermarket.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How ordering will work</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="var(--tan2)"/><rect x="14" y="16" width="28" height="26" rx="4" fill="#ff5a1f"/><rect x="18" y="12" width="20" height="8" rx="3" fill="#2b1030"/></svg>
+        <h3>Pick your fuel</h3>
+        <p>Shop by goal: build, energise, hydrate or snack better. Every listing shows the full ingredient panel.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="var(--tan2)"/><path d="M14 30l10 10 18-22" stroke="#ff5a1f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Check out securely</h3>
+        <p>Pay with major cards through a secure checkout. We never see or store your full card details.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="var(--tan2)"/><rect x="10" y="20" width="24" height="16" rx="2" fill="#ff5a1f"/><path d="M34 24h6l5 6v6H34z" fill="#2b1030"/><circle cx="18" cy="38" r="4" fill="#2b1030"/><circle cx="40" cy="38" r="4" fill="#2b1030"/></svg>
+        <h3>Packed in 1 to 2 days</h3>
+        <p>Orders ship within one to two business days, with tracking emailed as soon as your box leaves us.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="var(--tan2)"/><path d="M28 14c-8 0-12 6-12 12 0 10 12 16 12 16s12-6 12-16c0-6-4-12-12-12z" fill="#ff5a1f"/><circle cx="28" cy="26" r="4" fill="#fff"/></svg>
+        <h3>Restock in a tap</h3>
+        <p>Found a favourite? Reorder from your account, or ask us about bundles for teams, gyms and offices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Why we started Healthify</h2>
+      <p>Finding a protein powder or energy drink you can trust shouldn't take an evening of squinting at labels. The best options are often made by small brands that never make it to the big-box shelf, and the big-box shelf is full of products that look healthy and aren't.</p>
+      <p>Healthify is our answer: a small, carefully chosen online shop for the things people actually reach for every day, like a post-workout shake, an afternoon energy drink or a bag of electrolytes for a long run. We buy directly from independent makers, check every label against our standards, and sell at honest retail prices.</p>
+      <p>We're just opening, so the shelf is small on purpose. It will grow one good product at a time.</p>
+      <p class="sig">Niteesha Ravela, founder</p>
+    </div>
+    <svg viewBox="0 0 480 400" role="img" aria-label="Illustration of a Healthify shipping box packed with wellness products">
+      <rect width="480" height="400" fill="#ff5a1f"/>
+      <circle cx="380" cy="80" r="60" fill="#ff8a4f"/>
+      <ellipse cx="240" cy="352" rx="180" ry="16" fill="#d9481a"/>
+      <path d="M80 170h320v170a10 10 0 0 1-10 10H90a10 10 0 0 1-10-10z" fill="#f4c9a6"/>
+      <path d="M240 170h160v170a10 10 0 0 1-10 10H240z" fill="#e4b08a"/>
+      <rect x="110" y="96" width="70" height="100" rx="10" fill="#2b1030"/>
+      <rect x="110" y="96" width="70" height="20" rx="8" fill="#fff"/>
+      <rect x="118" y="130" width="54" height="40" rx="5" fill="#ff5a1f"/>
+      <rect x="196" y="78" width="46" height="118" rx="10" fill="#c6f432"/>
+      <rect x="196" y="120" width="46" height="40" fill="#2b1030"/>
+      <rect x="258" y="110" width="22" height="86" rx="4" fill="#fff"/>
+      <rect x="286" y="102" width="22" height="94" rx="4" fill="#2b1030"/>
+      <rect x="314" y="118" width="64" height="78" rx="8" fill="#fff"/>
+      <rect x="314" y="118" width="64" height="22" rx="8" fill="#c6f432"/>
+      <path d="M80 170l-34 44h320l34-44z" fill="#f9dcc2"/>
+      <path d="M400 170l34 44H240v-44z" fill="#eebd96" opacity=".9"/>
+      <path d="M80 214h160v136H90a10 10 0 0 1-10-10z" fill="#f4c9a6"/>
+      <rect x="110" y="246" width="100" height="56" rx="8" fill="#fff"/>
+      <rect x="122" y="258" width="18" height="18" rx="5" fill="#ff5a1f"/>
+      <text x="148" y="273" font-family="Figtree,sans-serif" font-weight="900" font-size="15" fill="#2b1030">Healthify</text>
+      <rect x="122" y="284" width="76" height="6" rx="3" fill="#e8d9e6"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Shipping, returns and questions</h2>
+      <p class="lede">The short version: fast US shipping, free over $50, and easy returns on anything unopened.</p>
+    </div>
+    <div>
+      <details open><summary>Where do you ship, and how much does it cost?</summary><div><p>We ship across the United States. Standard shipping is a flat $5.95 and free on orders over $50. Orders are packed within 1 to 2 business days and usually arrive 3 to 7 business days after that.</p></div></details>
+      <details><summary>What is your return policy?</summary><div><p>Unopened, sealed products can be returned within 30 days of delivery for a full refund. Because these are food and supplement products, we can't accept opened items, but if something arrives damaged, leaking or past its date, contact us and we'll replace or refund it.</p></div></details>
+      <details><summary>Which brands do you carry?</summary><div><p>We focus on independent wellness brands that meet our shelf standards. Our first orders are on their way in now, and each brand will appear on the shelf with its full ingredient panel as stock lands.</p></div></details>
+      <details><summary>Are your products suitable for my diet?</summary><div><p>Every listing will show full ingredients, allergens and dietary notes such as vegan, gluten-free or dairy-free, as stated by the maker. If you have a medical condition, are pregnant or take medication, check with a doctor before starting any supplement.</p></div></details>
+      <details><summary>Do you sell to gyms, teams or offices?</summary><div><p>Yes. We can put together mixed cases of drinks, bars and snacks for teams, studios and offices. Send us a note through the contact form with roughly what you need.</p></div></details>
+      <details><summary>I make a healthy product. Can you stock it?</summary><div><p>We'd love to hear from you. Tell us about your product through the contact form and choose "Brand or wholesale" as the topic.</p></div></details>
+      <details><summary>How do you handle my data?</summary><div><p>We collect only what we need to fulfil and support your order: your name, shipping address, email and order details. Payments are handled by our payment processor. We never sell your information, and you can ask us to delete it at any time.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Say hello</h2>
+      <p>Questions about an order, a product you'd like us to stock, or a brand you think we should meet? Send us a message and we'll reply within one business day.</p>
+      <div class="who">
+        <div><b>Talk to us directly</b>Niteesha Ravela, founder<br><a href="tel:+15513123072" style="font-weight:800;font-size:19px;text-decoration:none">(551) 312-3072</a><br>Call or text, Monday to Friday<br><a href="mailto:nitiravela@gmail.com" style="font-weight:700">nitiravela@gmail.com</a></div>
+        <div><b>Customers</b>Product questions, orders, shipping and returns.</div>
+        <div><b>Brands and wholesale partners</b>Independent makers of protein, energy, hydration and wellness products.</div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f2">
+        <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="topic">Topic
+        <select id="topic" name="topic">
+          <option>Product question</option>
+          <option>Order or shipping</option>
+          <option>Brand or wholesale</option>
+          <option>Teams, gyms and offices</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label for="msg">Message<textarea id="msg" name="msg" required></textarea></label>
+      <button class="btn solid" type="submit" style="justify-self:start">Send message</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="brand">
+      <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ff5a1f"/><path d="M12 10v20M28 10v20M12 20h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="9" r="5" fill="#c6f432"/></svg>Healthify</a>
+      <p>Clean protein, better energy and everyday wellness from independent brands. Online only, shipping across the US.</p>
+    </div>
+    <div><h3>Shop</h3><ul id="flinks"></ul></div>
+    <div><h3>Help</h3><ul><li><a href="#faq">Shipping</a></li><li><a href="#faq">Returns</a></li><li><a href="#faq">Privacy</a></li><li><a href="#contact">Contact us</a></li><li><a href="tel:+15513123072">(551) 312-3072</a></li><li><a href="mailto:nitiravela@gmail.com">nitiravela@gmail.com</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#about">About Healthify</a></li><li><a href="#standards">Shelf standards</a></li><li><a href="#contact">Stock your brand</a></li></ul></div>
+  </div>
+  <div class="base"><span>© <span id="yr">2026</span> Healthify. All rights reserved.</span><span>These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure or prevent any disease.</span></div>
+</footer>
+
+<script>
+{
+const CATS=[
+ {id:'protein',name:'Protein',sub:'Build and recover',bg:'#ffd2bb'},
+ {id:'energy',name:'Energy',sub:'Clean caffeine',bg:'#c6f432'},
+ {id:'hydration',name:'Hydration',sub:'Electrolytes and more',bg:'#bfe6ff'},
+ {id:'snacks',name:'Snacks',sub:'Protein-packed bites',bg:'#ffe08a'},
+ {id:'wellness',name:'Daily wellness',sub:'Greens, gut and calm',bg:'#e9d3f5'}
+];
+const P=[
+ {c:'protein',n:'Whey protein powder',d:'Grass-fed whey isolate and concentrate blends, 20 to 27g protein a scoop.',p:'$35 to $60',i:'tub'},
+ {c:'protein',n:'Plant protein powder',d:'Pea, rice and seed blends for dairy-free and vegan diets.',p:'$30 to $55',i:'tub'},
+ {c:'protein',n:'Ready-to-drink shakes',d:'Shelf-stable protein shakes for the gym bag or the desk drawer.',p:'$30 to $45 / 12',i:'bottle'},
+ {c:'energy',n:'Clean energy drinks',d:'Zero or low sugar, with caffeine from green tea, yerba mate or coffee.',p:'$2.50 to $4 / can',i:'can'},
+ {c:'energy',n:'Energy drink 12-packs',d:'Mixed and single-flavour cases at a better price per can.',p:'$28 to $42',i:'can'},
+ {c:'energy',n:'Pre-workout',d:'Fully dosed formulas with every ingredient amount on the label.',p:'$30 to $45',i:'tub'},
+ {c:'hydration',n:'Electrolyte stick packs',d:'Sodium, potassium and magnesium for training, travel and hot days.',p:'$18 to $30',i:'stick'},
+ {c:'hydration',n:'Sparkling hydration water',d:'Lightly flavoured sparkling water with added electrolytes.',p:'$2 to $3.50 / can',i:'can'},
+ {c:'snacks',n:'Protein bars',d:'Real-food bars with 10 to 20g protein and honest sugar counts.',p:'$25 to $36 / 12',i:'bar'},
+ {c:'snacks',n:'Nut butter and protein bites',d:'Single-serve packs and snack bites for between meals.',p:'$4 to $12',i:'bar'},
+ {c:'wellness',n:'Greens powder',d:'Daily greens, fruit and vegetable blends that mix into water or a shake.',p:'$30 to $55',i:'jar'},
+ {c:'wellness',n:'Functional teas and sodas',d:'Prebiotic sodas and calming herbal blends with low sugar.',p:'$2.50 to $4',i:'bottle'}
+];
+const ICON={
+ tub:'<rect x="20" y="22" width="80" height="16" rx="5" fill="#fff"/><path d="M22 36h76l-4 64a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6z" fill="#2b1030"/><rect x="30" y="54" width="60" height="34" rx="5" fill="#ff5a1f"/><rect x="40" y="66" width="40" height="8" rx="4" fill="#fff"/>',
+ can:'<rect x="40" y="14" width="40" height="8" rx="4" fill="#e9e1e8"/><path d="M38 20h44v80a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6z" fill="#c6f432"/><rect x="38" y="44" width="44" height="34" fill="#2b1030"/><path d="M62 48l-8 14h7l-3 12 10-17h-7l4-9z" fill="#c6f432"/>',
+ bottle:'<rect x="48" y="10" width="24" height="12" rx="3" fill="#2b1030"/><path d="M50 22h20l8 18v60a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V40z" fill="#fff"/><rect x="42" y="56" width="36" height="30" fill="#ff5a1f"/>',
+ stick:'<rect x="26" y="20" width="18" height="84" rx="4" fill="#fff" transform="rotate(-8 35 62)"/><rect x="50" y="16" width="18" height="88" rx="4" fill="#2b1030"/><rect x="76" y="20" width="18" height="84" rx="4" fill="#ff5a1f" transform="rotate(8 85 62)"/><rect x="50" y="30" width="18" height="16" fill="#c6f432"/>',
+ bar:'<rect x="12" y="56" width="96" height="26" rx="6" fill="#c6f432" transform="rotate(-10 60 69)"/><rect x="12" y="70" width="96" height="26" rx="6" fill="#fff"/><rect x="12" y="70" width="28" height="26" rx="6" fill="#ff5a1f"/><rect x="50" y="80" width="44" height="6" rx="3" fill="#2b1030"/>',
+ jar:'<rect x="34" y="18" width="52" height="16" rx="5" fill="#2b1030"/><path d="M30 34h60v64a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#fff"/><rect x="30" y="52" width="60" height="34" fill="#9bd45a"/><circle cx="60" cy="69" r="9" fill="#fff"/>'
+};
+const catBy=Object.fromEntries(CATS.map(c=>[c.id,c]));
+let cur='all';
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+const renderChips=()=>{chips.innerHTML=[{id:'all',name:'All'},...CATS].map(c=>`<button class="chip" type="button" data-c="${c.id}" aria-pressed="${c.id===cur}">${c.name}</button>`).join('')};
+const render=()=>{
+ grid.innerHTML=P.filter(x=>cur==='all'||x.c===cur).map(x=>{const c=catBy[x.c];return `<article class="card"><div class="art" style="background:${c.bg}"><svg viewBox="0 0 120 120" aria-hidden="true">${ICON[x.i]}</svg></div><div class="body"><span class="cat">${c.name}</span><h3>${x.n}</h3><p>${x.d}</p><div class="meta"><span class="price">${x.p}</span><span class="soon">Arriving soon</span></div></div></article>`}).join('');
+ renderChips();
+};
+const pick=id=>{cur=id;render()};
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)pick(b.dataset.c)});
+const cats=document.getElementById('cats');
+cats.innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}" style="background:${c.bg}"><b>${c.name}</b><span>${c.sub}</span></button>`).join('');
+cats.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pick(b.dataset.c);document.getElementById('shop').scrollIntoView()}});
+document.getElementById('flinks').innerHTML=CATS.map(c=>`<li><a href="#shop" data-c="${c.id}">${c.name}</a></li>`).join('');
+document.getElementById('flinks').addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a)pick(a.dataset.c)});
+render();
+document.getElementById('yr').textContent=new Date().getFullYear();
+const CONTACT_EMAIL='nitiravela@gmail.com';
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const miss=['name','email','msg'].filter(id=>!v(id));
+ if(miss.length||!/^\S+@\S+\.\S+$/.test(v('email'))){ok.textContent='Please add your name, a valid email and a message.';ok.classList.add('show');document.getElementById(miss[0]||'email').focus();return}
+ if(CONTACT_EMAIL){
+  const body=`${v('msg')}\n\nFrom: ${v('name')} <${v('email')}>`;
+  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Healthify: '+v('topic'))}&body=${encodeURIComponent(body)}`;
+  ok.textContent=`Your email app should open with this message to ${CONTACT_EMAIL}. If it doesn't, write to us there directly.`;
+ } else {
+  ok.textContent='Online messages aren\'t connected yet, so this wasn\'t sent. Please call or text Niteesha at (551) 312-3072.';
+ }
+ ok.classList.add('show');
+});
+}
+</script>
+</body>
+</html>
